@@ -12,14 +12,14 @@ pada soal 1 modul 1 praktikum kali ini diminta untuk mensorting data penumpang m
 
 ### langkah pertama
 
-mkdir ini digunakan untuk membuat direktori soal_1 
+`mkdir` ini digunakan untuk membuat direktori soal_1 
 
 ![image link](Assets/gambar_1.png)
 
 
 ### langkah ketiga
 
-cd soal_1 perintah untuk masuk ke direktori soal_!
+`cd soal_1` perintah untuk masuk ke direktori soal_!
 
 
 ![image link](Assets/gambar_2.png)
@@ -27,14 +27,14 @@ cd soal_1 perintah untuk masuk ke direktori soal_!
 
 ### langkah ketiga
 
-wget -O link data ini digunakan untuk mendownload data yang ingin dimasukan ke dalam soal
+`wget -O link data` ini digunakan untuk mendownload data yang ingin dimasukan ke dalam soal
 
 ![image link](Assets/gambar_3.png)
 
 
 ### langkah keempat
 
-nano KANJ.sh ini digunakan untuk menggisi direktori KANJ.sh
+`nano KANJ.sh` ini digunakan untuk menggisi direktori KANJ.sh
 
 ![image link](Assets/gambar_4.png)
 
@@ -141,31 +141,37 @@ END {
 ```
 ### langkah kelima
 
-ls dalam direktori soal_1 ini digunakan untuk mengetahui ada apa saja di dalam direktori tersebut
+`ls` dalam direktori soal_1 ini digunakan untuk mengetahui ada apa saja di dalam direktori tersebut
 
 ![image link](Assets/gambar_5.png)
 
 
 ### langkah keenam
 
-awk -f KANJ.sh passenger.csv a ini digunakan untuk mengetahui berapa banyak jumlah penumpangnya
+`awk -f KANJ.sh passenger.csv a` ini digunakan untuk mengetahui berapa banyak jumlah penumpangnya
 
-awk -f KANJ.sh passenger.csv b ini digunakan untuk mengetahui ada berapa total gerbong dari kereta KANJ.sh tersebut
+`awk -f KANJ.sh passenger.csv b` ini digunakan untuk mengetahui ada berapa total gerbong dari kereta KANJ.sh tersebut
 
-awk -f KANJ.sh passenger.csv c ini digunakan untuk mengetahui siapa penumpang tertua di dalam perjalan tersebut
+`awk -f KANJ.sh passenger.csv c` ini digunakan untuk mengetahui siapa penumpang tertua di dalam perjalan tersebut
 
-awk -f KANJ.sh passenger.csv d ini digunakan untuk mengetahui rata rata penumpang tertua di dalam perjalan tersebut
+`awk -f KANJ.sh passenger.csv d` ini digunakan untuk mengetahui rata rata penumpang tertua di dalam perjalan tersebut
 
-awk -f KANJ.sh passenger.csv e ini digunakan untuk mengetahui berapa banyak penumpang kelas bisnis yang ada di perjalanan tersebut
+`awk -f KANJ.sh passenger.csv e` ini digunakan untuk mengetahui berapa banyak penumpang kelas bisnis yang ada di perjalanan tersebut
 
 `awk -f KANJ.sh passenger.csv l` ini digunakan untuk mengetest apakah sesuai jika ada yang diluar dari opsi (a/b/c/d/e)
 
-awk -f KANJ.sh passenger.csv z ini digunakan untuk mengetest sekali lagi apakah sesuai jika ada yang diluar dari opsi (a/b/c/d/e)
+`awk -f KANJ.sh passenger.csv z` ini digunakan untuk mengetest sekali lagi apakah sesuai jika ada yang diluar dari opsi (a/b/c/d/e)
 
 
 
 ![image link](Assets/gambar_6.png)
 
+
+### langkah ketujuh
+
+`tree` berfungsi untuk menampilkan secara keseluruhan struktur folder yang ada
+
+![image link](Assets/gambar_7.png)
 
 # problem
 
@@ -173,19 +179,38 @@ pada saat pengerjaan soal 1 ada kejadian yang dimana masih ada output yang error
 
 # perintah yang ada di dalam soal_1
 
-awk ini perintah untuk membaca dan mengolah teks perbaris
+`awk` ini perintah untuk membaca dan mengolah teks perbaris
 
 
-nano untuk membuat sekaligus masuk ke direktori itu untuk dapat mengubah / editing
+`nano` untuk membuat sekaligus masuk ke direktori itu untuk dapat mengubah / editing
 
 
-cd atau change direktori untuk berpindah ke direktori yang kita inginkan
+`cd` atau change direktori untuk berpindah ke direktori yang kita inginkan
 
 
-ls untuk menampilkan daftar dari semua yang telah tercantum
+`ls` untuk menampilkan daftar dari semua yang telah tercantum
 
 
-tree untuk visualisasi struktur folder dan file
+`tree` untuk visualisasi struktur folder dan file
+
+# hasil output
+
+Terdapat data yang ada seperti : 
+
+total penumpang sebanyal 208
+
+total gerbong ada 4
+
+penumpang tertua : "jaja mihardja 85 tahun"
+
+rata rata usia penumpang : 38 tahun
+
+banyak penumpang kelas bisnis : 74
+
+
+
+
+![image link](Assets/gambar_6.png)
 
 
 [GPT](https://chatgpt.com/share/69c2c3bc-e5f4-8322-8885-6755bd36fec5)
