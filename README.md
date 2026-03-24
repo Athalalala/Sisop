@@ -1,12 +1,54 @@
+# sisop
+
+Nama : Jude Athala Yazid Sari 
+
+NRP : 098
+
+Departemen : Teknologi Informasi
+
+## penjelasan soal
+
+pada soal 1 modul 1 praktikum kali ini diminta untuk mensorting data penumpang menggunakan linuk dengan command dasar yang ada, soal ini mirip dengan soal latihan yang diberikan asisten sebelumnya yang dimana diberikan data dan kita diminta untuk mengklasifikasikan. kali ini kita menggunakan beberapa perintah seperti `awk`, `mkdir`, `ls`, `cd`, dan `nano`. 
+
+### langkah pertama
+
+mkdir ini digunakan untuk membuat direktori soal_1 
+
+![image link](Assets/gambar_1.png)
+
+
+### langkah ketiga
+
+cd soal_1 perintah untuk masuk ke direktori soal_!
+
+
+![image link](Assets/gambar_2.png)
+
+
+### langkah ketiga
+
+wget -O link data ini digunakan untuk mendownload data yang ingin dimasukan ke dalam soal
+
+![image link](Assets/gambar_3.png)
+
+
+### langkah keempat
+
+nano KANJ.sh ini digunakan untuk menggisi direktori KANJ.sh
+
+![image link](Assets/gambar_4.png)
+
+
+
 ```awk
-BEGIN {
-    FS = ","
+BEGIN { # memulai sebuah file
+    FS = "," # memisahkan kolom
 
     # mapping kolom (ubah kalau struktur CSV beda)
-    idxNama    = 1
-    idxUsia    = 2
-    idxKelas   = 3
-    idxGerbong = 4
+    Nama    = 1 # ada di kolom ke 1
+    Usia    = 2 # ada di kolom ke 2
+    Kelas   = 3 # ada di kolom ke 3
+    Gerbong = 4 # ada di kolom ke 4
 
     # ambil parameter terakhir sebagai pilihan
     pilih = ARGV[ARGC-1]
@@ -29,10 +71,10 @@ BEGIN {
 NR > 1 {
     gsub(/\r$/, "")
 
-    n = $idxNama
-    u = $idxUsia + 0
-    k = $idxKelas
-    g = $idxGerbong
+    n = $Nama
+    u = $Usia + 0
+    k = $Kelas
+    g = $Gerbong
 
     # mode A → hitung semua
     if (pilih == "a") {
@@ -97,3 +139,53 @@ END {
     }
 }
 ```
+### langkah kelima
+
+ls dalam direktori soal_1 ini digunakan untuk mengetahui ada apa saja di dalam direktori tersebut
+
+![image link](Assets/gambar_5.png)
+
+
+### langkah keenam
+
+awk -f KANJ.sh passenger.csv a ini digunakan untuk mengetahui berapa banyak jumlah penumpangnya
+
+awk -f KANJ.sh passenger.csv b ini digunakan untuk mengetahui ada berapa total gerbong dari kereta KANJ.sh tersebut
+
+awk -f KANJ.sh passenger.csv c ini digunakan untuk mengetahui siapa penumpang tertua di dalam perjalan tersebut
+
+awk -f KANJ.sh passenger.csv d ini digunakan untuk mengetahui rata rata penumpang tertua di dalam perjalan tersebut
+
+awk -f KANJ.sh passenger.csv e ini digunakan untuk mengetahui berapa banyak penumpang kelas bisnis yang ada di perjalanan tersebut
+
+`awk -f KANJ.sh passenger.csv l` ini digunakan untuk mengetest apakah sesuai jika ada yang diluar dari opsi (a/b/c/d/e)
+
+awk -f KANJ.sh passenger.csv z ini digunakan untuk mengetest sekali lagi apakah sesuai jika ada yang diluar dari opsi (a/b/c/d/e)
+
+
+
+![image link](Assets/gambar_6.png)
+
+
+# problem
+
+pada saat pengerjaan soal 1 ada kejadian yang dimana masih ada output yang error seperti hasil rata rata asih 0 ataupun penumpang kelas bisnis masih 0
+
+# perintah yang ada di dalam soal_1
+
+awk ini perintah untuk membaca dan mengolah teks perbaris
+
+
+nano untuk membuat sekaligus masuk ke direktori itu untuk dapat mengubah / editing
+
+
+cd atau change direktori untuk berpindah ke direktori yang kita inginkan
+
+
+ls untuk menampilkan daftar dari semua yang telah tercantum
+
+
+tree untuk visualisasi struktur folder dan file
+
+
+[GPT](https://chatgpt.com/share/69c2c3bc-e5f4-8322-8885-6755bd36fec5)
