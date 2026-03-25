@@ -213,4 +213,4 @@ banyak penumpang kelas bisnis : 74
 ![image link](Assets/gambar_6.png)
 
 
-[GPT](https://chatgpt.com/share/69c2c3bc-e5f4-8322-8885-6755bd36fec5)
+[GPT](https://chatgpt.com/share/69c34b0f-02f0-8324-a2c4-181078253407)
