@@ -499,20 +499,22 @@ done
 
 ![image link](Assets/gambar_21.png)
 
-![image link](Assets/gambar_22.png)\
+![image link](Assets/gambar_22.png)
 
 ![image link](Assets/gambar_23.png)
 
 ## problem
 pada soal ini menurut saya problemnya ada di pemahaman praktikan yang masih minim dalam pengerjaan soal, tidak seperti soal 1 yang mirip latihan 1 praktikum, soal ini agak beda, jadi membutuhkan bantuan ai
 
-
 ## Perintah
-perintah perintah yang terdapat di 
+perintah perintah yang terdapat di soal ini : 
 
+beberapa perintah Linux seperti `read` untuk input pengguna, `echo` untuk output, `awk` untuk pengolahan data CSV, `grep` untuk pencarian data, dan `sed` untuk manipulasi file. selain itu digunakan juga `crontab` untuk automasi, serta struktur `while` dan `case` untuk membangun menu interaktif.
 
 ## Hasil output
 
 ![image link](Assets/gambar_26.png)
+
+[GPT](https://chatgpt.com/share/69c3d229-1f94-8323-a3b7-cc6a0dc89710)
 
 
