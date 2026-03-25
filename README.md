@@ -1,4 +1,4 @@
-# Sisop
+# Praktikum Sistem Operasi Modul 1
 
 Nama : Jude Athala Yazid Sari 
 
