@@ -34,7 +34,7 @@ pada soal 1 modul 1 praktikum kali ini diminta untuk mensorting data penumpang m
 
 ### langkah keempat
 
-`nano KANJ.sh` ini digunakan untuk menggisi direktori KANJ.sh
+`nano KANJ.sh` ini digunakan untuk mengisi direktori KANJ.sh
 
 ![image link](Assets/gambar_4.png)
 
