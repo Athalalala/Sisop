@@ -276,4 +276,243 @@ membuat inisialisasi struktur dari program kost an mas Amba
 
 ### Langkah keempat
 
-nano
+nano `kost_slebew.sh`
+
+![image link](Assets/gambar_26.png)
+
+### Langkah kelima
+
+mengisi `kost_slebew.sh`dengan :
+
+```awk
+#!/bin/bash
+
+# Persiapan Folder
+mkdir -p data rekap log sampah
+
+# =========================
+# MODE CRON
+# =========================
+if [[ "$1" == "--check-tagihan" ]]; then
+    awk -F',' '
+    $5=="Menunggak" {
+        printf "[%s] TAGIHAN: %s (Kamar %s) - Menunggak Rp%s\n",
+        strftime("%F %T"), $1, $2, $3
+    }
+    ' data/penghuni.csv >> log/tagihan.log
+    exit 0
+fi
+
+# =========================
+# HEADER HELPER
+# =========================
+draw_line() { echo "======================================================="; }
+
+show_header() {
+    clear
+#!/bin/bash
+
+# Script buat nampilin kebanggaan Kost Slebew
+clear
+
+echo "====================================================================="
+echo
+echo " _  _______   ____ _____   ____  _     _____ ____  _______        __"
+echo "| |/ /  _  \ / ___|_   _| / ___|| |   | ____| __ )| ____\ \      / /"
+echo "| ' /| | | | \___ \ | |   \___ \| |   |  _| |  _ \|  _|  \ \ /\ / / "
+echo "| . \| |_| |  ___) || |    ___) | |___| |___| |_) | |___  \ V  V /  "
+echo "|_|\_\_____/ |____/ |_|   |____/|_____|_____|____/|_____|  \_/\_/   "
+echo
+echo "====================================================================="
+echo "             SISTEM MANAJEMEN KOST SLEBEW                  "
+    draw_line
+echo
+}
+
+# =========================
+# 1. TAMBAH PENGHUNI
+# =========================
+tambah_penghuni() {
+    clear
+    draw_line
+    echo "                   TAMBAH PENGHUNI                     "
+    draw_line
+    read -p "Masukkan Nama: " nama
+    read -p "Masukkan Kamar: " kamar
+
+    if grep -q ",$kamar," data/penghuni.csv 2>/dev/null; then
+        echo "[!] Kamar $kamar sudah terisi!"
+    else
+        read -p "Masukkan Harga Sewa: " harga
+        read -p "Masukkan Tanggal Masuk (YYYY-MM-DD): " tanggal
+        read -p "Masukkan Status Awal (Aktif/Menunggak): " status
+ echo "$nama,$kamar,$harga,$tanggal,$status" >> data/penghuni.csv
+        echo -e "\n[✓] Penghuni \"$nama\" berhasil ditambahkan ke Kamar $kamar dengan status $status."
+    fi
+    echo -e "\nTekan [ENTER] untuk kembali ke menu..."
+    read
+}
+
+# =========================
+# 2. HAPUS PENGHUNI
+# =========================
+hapus_penghuni() {
+    clear
+    draw_line
+    echo "                   HAPUS PENGHUNI                      "
+    draw_line
+    read -p "Masukkan nama penghuni yang akan dihapus: " nama
+
+    if grep -q "^$nama," data/penghuni.csv 2>/dev/null; then
+        # Arsipkan ke sampah
+        grep "^$nama," data/penghuni.csv >> sampah/history_hapus.csv
+        # Hapus dari data utama
+        grep -v "^$nama," data/penghuni.csv > data/temp.csv && mv data/temp.csv data/penghuni.csv
+        echo -e "\n[✓] Data penghuni \"$nama\" berhasil diarsipkan ke sampah/history_hapus.csv dan dihapus dari sistem."
+    else
+        echo -e "\n[!] Nama penghuni tidak ditemukan."
+    fi
+    echo -e "\nTekan [ENTER] untuk kembali ke menu..."
+    read
+}
+
+s# =========================
+# 3. TAMPILKAN DAFTAR
+# =========================
+tampilkan() {
+    clear
+    draw_line
+    echo "              DAFTAR PENGHUNI KOST SLEBEW              "
+    draw_line
+    printf "%-3s | %-12s | %-6s | %-12s | %-10s\n" "No" "Nama" "Kamar" "Harga Sewa" "Status"
+    echo "-------------------------------------------------------"
+
+    if [ ! -s data/penghuni.csv ]; then
+        echo "                (Data Kosong)                          "
+    else
+        awk -F',' '
+        {
+            printf "%-3d | %-12s | %-6s | Rp%-10s | %-10s\n", NR, $1, $2, $3, $5
+            total++; if($5=="Aktif") a++; else if($5=="Menunggak") m++
+        }
+        END {
+            print "-------------------------------------------------------"
+            printf "Total: %d  penghuni | Aktif: %d | Menunggak: %d\n", total, a+0, m+0
+        }' data/penghuni.csv
+    fi
+    draw_line
+    echo -e "\nTekan [ENTER] untuk kembali ke menu..."
+    read
+}
+
+# =========================
+# 4. UPDATE STATUS
+# =========================
+update_status() {
+    clear
+    echo "                   UPDATE STATUS                       "
+    draw_line
+    read -p "Masukkan Nama Penghuni: " nama
+    read -p "Masukkan Status Baru (Aktif/Menunggak): " status
+
+    if grep -q "^$nama," data/penghuni.csv; then
+        awk -F',' -v n="$nama" -v s="$status" 'BEGIN{OFS=","} {if($1==n) $5=s; print $0}' data/penghuni.csv > data/temp.csv>
+        echo -e "\n[✓] Status $nama berhasil diubah menjadi: $status"
+    else
+        echo -e "\n[!] Nama tidak ditemukan."
+    fi
+    echo -e "\nTekan [ENTER] untuk kembali ke menu..."
+    read
+}
+
+# =========================
+# 5. LAPORAN KEUANGAN
+# =========================
+laporan() {
+    clear
+    draw_line
+    echo "              LAPORAN KEUANGAN KOST SLEBEW             "
+    draw_line
+    awk -F',' '
+    {
+        kamar++
+        if($5=="Aktif") aktif+=$3
+        else { nunggak+=$3; list=list "    - " $1 " (Kamar " $2 ")\n" }
+ read -p "Pilih [1-4]: " c
+        case $c in
+            1)
+                echo -e "\n--- Daftar Cron Job Pengingat Tagihan ---"
+                crontab -l 2>/dev/null | grep "kost_slebew.sh" || echo "(Tidak ada cron aktif)"
+                echo -e "\nTekan [ENTER] untuk kembali ke menu..." ; read ;;
+            2)
+                read -p "Masukkan Jam (0-23): " hh
+                read -p "Masukkan Menit (0-59): " mm
+                (crontab -l 2>/dev/null | grep -v "kost_slebew.sh"; \
+                 echo "$mm $hh * * * $(pwd)/kost_slebew.sh --check-tagihan") | crontab -
+                echo -e "\n[✓] Cron job berhasil didaftarkan pada jam $hh:$mm."
+                sleep 1 ;;
+            3)
+                crontab -l 2>/dev/null | grep -v "kost_slebew.sh" | crontab -
+                echo -e "\n[✓] Cron job pengingat tagihan berhasil dihapus."
+                echo -e "\nTekan [ENTER] untuk kembali ke menu..." ; read ;;
+            4) break ;;
+        esac
+    done
+}
+
+# =========================
+# MENU UTAMA
+# =========================
+while true; do
+    show_header
+    echo " ID | OPTION"
+    echo "-------------------------------------------------------"
+    echo "  1 | Tambah Penghuni Baru"
+    echo "  2 | Hapus Penghuni"
+    echo "  3 | Tampilkan Daftar Penghuni"
+    echo "  4 | Update Status Penghuni"
+    echo "  5 | Cetak Laporan Keuangan"
+    echo "  6 | Kelola Cron (Pengingat Tagihan)"
+    echo "  7 | Exit Program"
+    draw_line
+    read -p "Enter option [1-7]: " pilih
+
+    case $pilih in
+        1) tambah_penghuni ;;
+        2) hapus_penghuni ;;
+        3) tampilkan ;;
+        4) update_status ;;
+        5) laporan ;;
+        6) kelola_cron ;;
+        7) exit 0 ;;
+        *) echo "Pilihan salah!"; sleep 1 ;;
+    esac
+done
+```
+
+
+![image link](Assets/gambar_18.png)
+
+![image link](Assets/gambar_19.png)
+
+![image link](Assets/gambar_20.png)
+
+![image link](Assets/gambar_21.png)
+
+![image link](Assets/gambar_22.png)\
+
+![image link](Assets/gambar_23.png)
+
+## problem
+pada soal ini menurut saya problemnya ada di pemahaman praktikan yang masih minim dalam pengerjaan soal, tidak seperti soal 1 yang mirip latihan 1 praktikum, soal ini agak beda, jadi membutuhkan bantuan ai
+
+
+## Perintah
+perintah perintah yang terdapat di 
+
+
+## Hasil output
+
+![image link](Assets/gambar_26.png)
+
+
