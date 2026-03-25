@@ -513,7 +513,7 @@ beberapa perintah Linux seperti `read` untuk input pengguna, `echo` untuk output
 
 ## Hasil output
 
-![image link](Assets/gambar_26.png)
+![image link](Assets/gambar_27.png)
 
 [GPT](https://chatgpt.com/share/69c3d229-1f94-8323-a3b7-cc6a0dc89710)
 
