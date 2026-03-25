@@ -6,18 +6,23 @@ NRP : 098
 
 Departemen : Teknologi Informasi
 
-## penjelasan soal
+# Soal 1
 
-pada soal 1 modul 1 praktikum kali ini diminta untuk mensorting data penumpang menggunakan linuk dengan command dasar yang ada, soal ini mirip dengan soal latihan yang diberikan asisten sebelumnya yang dimana diberikan data dan kita diminta untuk mengklasifikasikan. kali ini kita menggunakan beberapa perintah seperti `awk`, `mkdir`, `ls`, `cd`, dan `nano`. 
+## Penjelasan soal
 
-### langkah pertama
+pada soal 1 modul 1 praktikum kali ini diminta untuk mensorting data penumpang menggunakan linux dengan command dasar yang ada, soal ini mirip dengan soal latihan yang diberikan asisten sebelumnya yang dimana diberikan data dan kita diminta untuk mengklasifikasikan. kali ini kita menggunakan beberapa perintah seperti `awk`, `mkdir`, `ls`, `cd`, dan `nano`. 
+
+## Berikut langkah langkah pengerjaan soal:
+
+
+### Langkah pertama
 
 `mkdir` ini digunakan untuk membuat direktori soal_1 
 
 ![image link](Assets/gambar_1.png)
 
 
-### langkah ketiga
+### Langkah ketiga
 
 `cd soal_1` perintah untuk masuk ke direktori soal_!
 
@@ -25,14 +30,14 @@ pada soal 1 modul 1 praktikum kali ini diminta untuk mensorting data penumpang m
 ![image link](Assets/gambar_2.png)
 
 
-### langkah ketiga
+### Langkah ketiga
 
 `wget -O link data` ini digunakan untuk mendownload data yang ingin dimasukan ke dalam soal
 
 ![image link](Assets/gambar_3.png)
 
 
-### langkah keempat
+### Langkah keempat
 
 `nano KANJ.sh` ini digunakan untuk mengisi direktori KANJ.sh
 
@@ -139,14 +144,14 @@ END {
     }
 }
 ```
-### langkah kelima
+### Langkah kelima
 
 `ls` dalam direktori soal_1 ini digunakan untuk mengetahui ada apa saja di dalam direktori tersebut
 
 ![image link](Assets/gambar_5.png)
 
 
-### langkah keenam
+### Langkah keenam
 
 `awk -f KANJ.sh passenger.csv a` ini digunakan untuk mengetahui berapa banyak jumlah penumpangnya
 
@@ -173,11 +178,11 @@ END {
 
 ![image link](Assets/gambar_7.png)
 
-# problem
+# Problem
 
 pada saat pengerjaan soal 1 ada kejadian yang dimana masih ada output yang error seperti hasil rata rata asih 0 ataupun penumpang kelas bisnis masih 0
 
-# perintah yang ada di dalam soal_1
+# Perintah yang ada di dalam soal_1
 
 `awk` ini perintah untuk membaca dan mengolah teks perbaris
 
@@ -193,7 +198,7 @@ pada saat pengerjaan soal 1 ada kejadian yang dimana masih ada output yang error
 
 `tree` untuk visualisasi struktur folder dan file
 
-# hasil output
+# Hasil output
 
 Terdapat data yang ada seperti : 
 
@@ -214,3 +219,49 @@ banyak penumpang kelas bisnis : 74
 
 
 [GPT](https://chatgpt.com/share/69c34b0f-02f0-8324-a2c4-181078253407)
+
+
+# Soal 3
+
+## Penjelasan soal 3
+
+pada soal ini kita diminta untuk membantu mas amba dalam menyelesaikan tugas yang diberikan oleh pamannya dalam menjaga kost yang berisi puluhan kamar yang dinamai "kos slebew", dalam linux kita mengerjakan soal berbasis bash script ini kita menggunakan awk untuk membantu mengolah data.csv dan cron job untuk menjalankan perintah otomatis.
+
+## Berikut langkah langkah sebelum pengerjaan soal
+
+####
+1. Melihat petunjuk dalam soal yang dimana sudah diberi clue terkait isi isi apa saja yang akan ada dalam program tersebut.
+
+###
+2. Dalam pengerjaan soal ini mirip dengan soal nomor 1 tetapi secara UI agak lebih rumit karena ada tampilan yang baru
+
+## tahap pengerjaan soal
+
+### Langkah pertama
+
+`mkdir -p soal_3` untuk mulai  membuat direktori soal_3 yang akan diisi kelak
+
+![image link](Assets/Gambar_8.png)
+
+### Langkah kedua
+
+`cd soal_3` untuk masuk ke dalam direktori "soal_3"
+
+
+
+### Langkah ketiga
+
+membuat inisialisasi struktur dari program kost an mas Amba
+
+`touch kost_slebew.sh` 
+`touch data/penghuni.csv` 
+`touch log/tagihan.log` 
+`touch rekap/laporan_bulanan.txt` 
+`touch sampah/history_hapus.csv`
+
+
+
+
+
+
+
