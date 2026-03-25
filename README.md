@@ -1,4 +1,4 @@
-# sisop
+# Sisop
 
 Nama : Jude Athala Yazid Sari 
 
@@ -241,13 +241,13 @@ pada soal ini kita diminta untuk membantu mas amba dalam menyelesaikan tugas yan
 
 `mkdir -p soal_3` untuk mulai  membuat direktori soal_3 yang akan diisi kelak
 
-![image link](Assets/Gambar_8.png)
+![image link](Assets/gambar_8.png)
 
 ### Langkah kedua
 
 `cd soal_3` untuk masuk ke dalam direktori "soal_3"
 
-
+![image link](Assets/gambar_9.png)
 
 ### Langkah ketiga
 
@@ -258,10 +258,22 @@ membuat inisialisasi struktur dari program kost an mas Amba
 `touch log/tagihan.log` 
 `touch rekap/laporan_bulanan.txt` 
 `touch sampah/history_hapus.csv`
+`tree`untuk memunculkan direktori apa saja yang sudah tersedia dengan visualisasi terstruktur berbentuk pohon
 
+![image link](Assets/gambar_10.png)
 
+![image link](Assets/gambar_11.png)
 
+![image link](Assets/gambar_12.png)
 
+![image link](Assets/gambar_13.png)
 
+![image link](Assets/gambar_14.png)
 
+![image link](Assets/gambar_15.png)
 
+![image link](Assets/gambar_16.png)
+
+### Langkah keempat
+
+nano
